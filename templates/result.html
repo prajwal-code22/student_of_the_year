@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+</head>
+<body>
+
+<h2>Prediction Results</h2>
+
+<table border="1">
+    <tr>
+        <th>Student</th>
+        <th>Probability</th>
+        <th>Prediction</th>
+        <th>Status</th>
+    </tr>
+
+    {% for row in results %}
+    <tr>
+        <td>{{ row.student }}</td>
+        <td>{{ "%.4f"|format(row.probability) }}</td>
+        <td>{{ row.prediction }}</td>
+        <td>
+            {% if row.winner %}
+                🏆 Student of the Year
+            {% else %}
+                -
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
