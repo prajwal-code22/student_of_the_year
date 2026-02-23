@@ -55,7 +55,7 @@ for year in range(1, years + 1):
     winner_index = scores.idxmax()
     df.loc[winner_index, "Target"] = 1
 
-# Save to CSV
+# Save to CSV format
 df.to_csv("student_of_year_5years.csv", index=False)
 
 print(df.head())
